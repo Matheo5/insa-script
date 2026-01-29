@@ -5,9 +5,9 @@
 _prog_with_if:                          ; @prog_with_if
 	.cfi_startproc
 ; %bb.0:
-	sub	sp, sp, #16
-	.cfi_def_cfa_offset 16
-	str	w0, [sp, #8]
+	sub	sp, sp, #16			; Alloue 16 octets sur la pile pour les variables locales (a et b).
+	.cfi_def_cfa_offset 16	; Met à jour l'information de débogage pour la pite
+	str	w0, [sp, #8]		; Stocke w0 ()
 	ldr	w8, [sp, #8]
 	subs	w8, w8, #10
 	b.le	LBB0_2
