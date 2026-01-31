@@ -73,7 +73,76 @@ struct image_header {
   uint32_t crc;
 };
 
+## 🧪 Étape 5 — Protocole UART de mise à jour
+
+🎯 **Objectif : charger une application sans `esptool.py`**
+
+Le bootloader implémente un protocole de communication simple entre le PC (host) et l’ESP32.
+
+### Exemple de protocole
+
+
 HOST → BOOT : SYNC
 BOOT → HOST : OK
 HOST → BOOT : WRITE addr len data
 BOOT → HOST : ACK
+
+
+
+### Fonctionnalités à implémenter
+
+- Framing (octet de début, longueur, payload)
+- Checksum ou CRC
+- Timeouts
+- Gestion des erreurs (retry, abort)
+
+Ce protocole est **entièrement personnalisable** et indépendant d’Espressif.
+
+---
+
+## 🧪 Étape 6 — Écriture SPI Flash
+
+🎯 **Objectif : programmer la flash depuis le bootloader**
+
+Le bootloader doit être capable d’écrire lui-même dans la SPI flash.
+
+### Fonctions nécessaires
+
+- Effacement de secteurs
+- Écriture par pages
+- Synchronisation SPI
+- Polling de fin d’opération
+- Vérification post-écriture
+
+⚠️ Une mauvaise gestion peut corrompre l’image → prudence sur les adresses et tailles.
+
+---
+
+## 🧪 Étape 7 — Sécurité minimale (optionnelle)
+
+🎯 **Objectif : éviter les firmwares invalides ou dangereux**
+
+Améliorations possibles :
+
+- Signature cryptographique de l’image
+- Vérification d’intégrité renforcée
+- Schéma double slot (A/B)
+- Rollback automatique
+- Watchdog pour éviter les soft-bricks
+
+Ces mécanismes augmentent fortement la robustesse du système.
+
+---
+
+## 🧪 Étape 8 — Industrialisation
+
+🎯 **Objectif : rendre le bootloader exploitable en production**
+
+À mettre en place :
+
+- Makefile propre (bootloader + application)
+- Outil PC (script Python ou programme C)
+- Documentation du protocole UART
+- Mode recovery (GPIO ou timeout)
+
+Cette étape transforme un projet expérimental en solution maintenable.
