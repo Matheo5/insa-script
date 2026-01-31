@@ -72,6 +72,7 @@ struct image_header {
   uint32_t entry;
   uint32_t crc;
 };
+```
 
 ## 🧪 Étape 5 — Protocole UART de mise à jour
 
