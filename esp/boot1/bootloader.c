@@ -1,7 +1,9 @@
+#include "uart.h"
+
 void boot_main(void)
 {
-	volatile int x = 0;
-	while(1){
-		x++;
-	}
+	uart_init();
+	uart_puts("BOOTLOADER OK \r\n");
+
+	while (1);
 }
