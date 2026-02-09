@@ -2,9 +2,10 @@
 
 void boot_main(void)
 {
+	char c = 'o';
 	while (1)
 	{	
 		uart_init();
-		uart_puts("BOOTLOADER OK \r\n");
+		uart_putc(c);
 	}
 }
