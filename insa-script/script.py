@@ -7,6 +7,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 import time
 import pyotp
 import time
+import re
 import json
 from plyer import notification
 import os
@@ -54,40 +55,37 @@ bouton_notes = wait.until(
 )
 bouton_notes.click()
 
-time.sleep(10)  # laisser la page se charger
+
+ # laisser la page se charger
+time.sleep(2)
 
 # récupérer toutes les cellules de notes
-cells = driver.find_elements(By.CSS_SELECTOR, "vaadin-grid-cell-content div")
+rows = driver.find_elements(By.CSS_SELECTOR, "vaadin-grid-cell-content")
 
-notes = []
-for cell in cells:
-    text = cell.text.strip()
-    if "/" in text:  # filtre les vrais scores (ex: 13.75/20)
-        notes.append(text)
-        print("element")
+elements = []
 
-print("Notes récupérées :", notes)
+for r in rows:
+    text = r.text.strip()
+    print(r.text)
+    # chercher une note du type 13.75/20
+    match = re.search(r'\d+(?:\.\d+)?/20', text)
 
+    if match:
+        note = match.group()
+
+        # récupérer aussi le texte précédent (matière / évaluation)
+        label = text.replace(note, "").replace("VAL", "").strip()
+
+        elements.append((label, note))
+
+print(elements)
+
+
+clean = {}
+
+for label, note in elements:
+    if note not in clean.values():
+        clean[label] = note
+
+print(clean)
 driver.quit()
-
-# --- Charger anciennes notes ---
-if os.path.exists(NOTES_FILE):
-    with open(NOTES_FILE, "r") as f:
-        anciennes_notes = json.load(f)
-else:
-    anciennes_notes = []
-
-# --- Comparer ---
-nouvelles = [n for n in notes if n not in anciennes_notes]
-
-# --- Notification si nouvelle note ---
-if nouvelles:
-    notification.notify(
-        title="Nouvelle note Pegaz !",
-        message="\n".join(nouvelles),
-        timeout=10
-    )
-
-# --- Sauvegarder notes actuelles ---
-with open(NOTES_FILE, "w") as f:
-    json.dump(notes, f)
