@@ -33,7 +33,7 @@ chmod +x run_notes.sh
 nano ~/Library/LaunchAgents/insa.notes.plist
 
 contenu :
-
+```html
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
 "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -54,7 +54,7 @@ contenu :
 
 </dict>
 </plist>
-
+```
 1800 = toutes les 30 minutes
 
 Étape 3 — charger le job
