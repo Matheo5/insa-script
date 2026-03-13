@@ -10,6 +10,8 @@ import time
 import pyotp
 import time
 import re
+import json
+import os
 
 
 # ---------------- Configuration utilisateur ----------------
@@ -20,9 +22,36 @@ SECRET_2FA = "Z5LRVXN3XNPEASGP3FUG2ACLSTSINXET"       # TOTP 2FA
 NOTES_FILE = "notes.json"              # fichier pour stocker les notes précédentes
 # -----------------------------------------------------------
 
+
+NOTES_FILE = "notes.json"  # nom du fichier
+
+# --------------------- Fonction pour générer le code 2FA ---------------------
 def generate_2fa_code(secret):
     totp = pyotp.TOTP(secret)
     return totp.now()
+
+# --------------------- Récupération des notes ---------------------
+def get_notes(cells):
+
+    texts = [c.text.strip() for c in cells if c.text.strip()]
+    print("Textes récupérés :")
+    for t in texts:
+        print(t)
+    
+    notes = {}
+
+    for i, t in enumerate(texts):
+
+        match = re.search(r'\d+(?:\.\d+)?/20', t)
+
+        if match and i > 0:
+            label = texts[i-1]
+            note = match.group()
+
+            if label not in ["VAL", "NON-VAL"]:
+                notes[label] = note
+
+    return notes
 
 # --- Lancer Safari ---
 driver = webdriver.Safari()
@@ -59,81 +88,55 @@ time.sleep(2)
 
 ####################### Connection réussie, on peut maintenant récupérer les notes #######################
 
+# --- Scroll complet du grid pour charger toutes les lignes ---
 grid = driver.find_element(By.CSS_SELECTOR, "vaadin-grid")
-last_height = 0
+last_scroll = -1
+# récupérer les cellules 
+cells = driver.find_elements(By.CSS_SELECTOR, "vaadin-grid-cell-content")
+notes = {}
 
 while True:
     driver.execute_script("""
-        let grid = arguments[0];
-        grid.scrollTop = grid.scrollHeight;
+    let grid = arguments[0];
+    let table = grid.shadowRoot.querySelector('#table');
+    if (table) table.scrollTop = table.scrollHeight;
     """, grid)
 
-    time.sleep(1)
+    time.sleep(0.5)  # laisser les lignes se charger
 
-    new_height = driver.execute_script("return arguments[0].scrollHeight", grid)
+    new_scroll = driver.execute_script("""
+    let grid = arguments[0];
+    let table = grid.shadowRoot.querySelector('#table');
+    return table ? table.scrollTop : 0;
+    """, grid)
+    partial_notes =  get_notes(cells)
+    notes.update(partial_notes)
 
-    if new_height == last_height:
+    if new_scroll == last_scroll:
         break
-
-    last_height = new_height
-
-
-# récupérer les cellules après le scroll complet
-cells = driver.find_elements(By.CSS_SELECTOR, "vaadin-grid-cell-content")
-
-notes = {}
-last_label = None
-
-for c in cells:
-    text = c.text.strip()
-    if not text:
-        continue
-
-    match = re.search(r'\d+(?:\.\d+)?/20', text)
-
-    if match:
-        if last_label:
-            notes[last_label] = match.group()
-    else:
-        if text not in ["Aucun résultat", "VAL", "NON-VAL"]:
-            last_label = text
-
-print("Notes récupérées :")
-print(notes)
-time.sleep(10)
-data = driver.execute_script("""
-let grid = document.querySelector('vaadin-grid');
-
-if (!grid || !grid._cache || !grid._cache.pages) return [];
-
-let items = [];
-
-// parcourir toutes les pages si elles existent
-for (let pageKey in grid._cache.pages) {
-    let page = grid._cache.pages[pageKey];
-    if (page && page.items) {
-        items = items.concat(page.items);
-    }
-}
-
-return items;
-""")
-
-print(data)
-
-
-notes = {}
-for row in data:
-    for value in row.values():
-        if isinstance(value, str):
-            match = re.search(r'\d+(?:\.\d+)?/20', value)
-            if match:
-                note = match.group()
-                label = value.replace(note, "").replace("VAL","").strip()
-                if label:
-                    notes[label] = note
+    last_scroll = new_scroll
 
 print("Notes récupérées :")
 print(notes)
 
-print(data)
+# --- Charger les anciennes notes (si le fichier existe) ---
+if os.path.exists(NOTES_FILE):
+    with open(NOTES_FILE, "r") as f:
+        old_notes = json.load(f)
+else:
+    old_notes = {}
+
+# --- Comparer les nouvelles notes avec les anciennes ---
+nouvelles_notes = {k: v for k, v in notes.items() if k not in old_notes or old_notes[k] != v}
+
+if nouvelles_notes:
+    print("Nouvelles notes détectées :")
+    print(nouvelles_notes)
+else:
+    print("Aucune nouvelle note.")
+
+# --- Sauvegarder les notes actuelles dans le fichier ---
+with open(NOTES_FILE, "w") as f:
+    json.dump(notes, f, indent=2)
+
+print(f"Notes enregistrées dans {NOTES_FILE}")
