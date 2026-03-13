@@ -12,6 +12,8 @@ import time
 import re
 import json
 import os
+from plyer import notification
+
 
 
 # ---------------- Configuration utilisateur ----------------
@@ -52,6 +54,23 @@ def get_notes(cells):
                 notes[label] = note
 
     return notes
+
+
+def compare_notes(old_notes, new_notes):
+
+    nouvelles = {}
+    modifiees = {}
+
+    for matiere, note in new_notes.items():
+
+        if matiere not in old_notes:
+            nouvelles[matiere] = note
+
+        elif old_notes[matiere] != note:
+            modifiees[matiere] = (old_notes[matiere], note)
+
+    return nouvelles, modifiees
+
 
 # --- Lancer Safari ---
 driver = webdriver.Safari()
@@ -132,6 +151,13 @@ nouvelles_notes = {k: v for k, v in notes.items() if k not in old_notes or old_n
 if nouvelles_notes:
     print("Nouvelles notes détectées :")
     print(nouvelles_notes)
+    notification.notify(
+        title="Nouvelle note INSA",
+        #message="Nouvelle notes détectées :\n" + "\n".join(f"{k}: {v}" for k, v in nouvelles_notes.items()),
+        message="De nouvelles notes ont été détectées sur le portail INSA.",
+        timeout=10
+    )
+
 else:
     print("Aucune nouvelle note.")
 
