@@ -1,3 +1,5 @@
+
+
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
@@ -8,16 +10,12 @@ import time
 import pyotp
 import time
 import re
-import json
-from plyer import notification
-import os
-
 
 
 # ---------------- Configuration utilisateur ----------------
 URL_LOGIN = "https://mdw.insa-rennes.fr/inscriptions"        # Remplace par l'URL de connexion
 USERNAME = "mraimbau"
-PASSWORD = "Put1vr@imentla?"
+PASSWORD = "Jeuxsuisc0n!"
 SECRET_2FA = "Z5LRVXN3XNPEASGP3FUG2ACLSTSINXET"       # TOTP 2FA
 NOTES_FILE = "notes.json"              # fichier pour stocker les notes précédentes
 # -----------------------------------------------------------
@@ -59,33 +57,83 @@ bouton_notes.click()
  # laisser la page se charger
 time.sleep(2)
 
-# récupérer toutes les cellules de notes
-rows = driver.find_elements(By.CSS_SELECTOR, "vaadin-grid-cell-content")
+####################### Connection réussie, on peut maintenant récupérer les notes #######################
 
-elements = []
+grid = driver.find_element(By.CSS_SELECTOR, "vaadin-grid")
+last_height = 0
 
-for r in rows:
-    text = r.text.strip()
-    print(r.text)
-    # chercher une note du type 13.75/20
+while True:
+    driver.execute_script("""
+        let grid = arguments[0];
+        grid.scrollTop = grid.scrollHeight;
+    """, grid)
+
+    time.sleep(1)
+
+    new_height = driver.execute_script("return arguments[0].scrollHeight", grid)
+
+    if new_height == last_height:
+        break
+
+    last_height = new_height
+
+
+# récupérer les cellules après le scroll complet
+cells = driver.find_elements(By.CSS_SELECTOR, "vaadin-grid-cell-content")
+
+notes = {}
+last_label = None
+
+for c in cells:
+    text = c.text.strip()
+    if not text:
+        continue
+
     match = re.search(r'\d+(?:\.\d+)?/20', text)
 
     if match:
-        note = match.group()
+        if last_label:
+            notes[last_label] = match.group()
+    else:
+        if text not in ["Aucun résultat", "VAL", "NON-VAL"]:
+            last_label = text
 
-        # récupérer aussi le texte précédent (matière / évaluation)
-        label = text.replace(note, "").replace("VAL", "").strip()
+print("Notes récupérées :")
+print(notes)
+time.sleep(10)
+data = driver.execute_script("""
+let grid = document.querySelector('vaadin-grid');
 
-        elements.append((label, note))
+if (!grid || !grid._cache || !grid._cache.pages) return [];
 
-print(elements)
+let items = [];
+
+// parcourir toutes les pages si elles existent
+for (let pageKey in grid._cache.pages) {
+    let page = grid._cache.pages[pageKey];
+    if (page && page.items) {
+        items = items.concat(page.items);
+    }
+}
+
+return items;
+""")
+
+print(data)
 
 
-clean = {}
+notes = {}
+for row in data:
+    for value in row.values():
+        if isinstance(value, str):
+            match = re.search(r'\d+(?:\.\d+)?/20', value)
+            if match:
+                note = match.group()
+                label = value.replace(note, "").replace("VAL","").strip()
+                if label:
+                    notes[label] = note
 
-for label, note in elements:
-    if note not in clean.values():
-        clean[label] = note
+print("Notes récupérées :")
+print(notes)
 
-print(clean)
-driver.quit()
+print(data)
