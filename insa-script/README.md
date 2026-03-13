@@ -9,11 +9,8 @@ lib python :
 
 ## Script automatique : 
 
-1️⃣ Méthode recommandée : launchd (le planificateur de macOS)
 
-C’est l’équivalent du cron mais version Apple. C’est fiable et fait pour ça.
-
-Étape 1 — créer un script bash
+### Étape 1 — créer un script bash
 
 Dans ton dossier projet :
 
@@ -21,16 +18,22 @@ nano run_notes.sh
 
 contenu :
 
+``` bash
 #!/bin/bash
 cd /Users/matheo/Work/insa-script
 source .env/bin/activate
 python script.py
+```
 
 rends-le exécutable :
-
+```bash
 chmod +x run_notes.sh
-Étape 2 — créer le fichier launchd
+```
+
+### Étape 2 — créer le fichier launchd : 
+```bash
 nano ~/Library/LaunchAgents/insa.notes.plist
+```
 
 contenu :
 ```html
@@ -57,9 +60,7 @@ contenu :
 ```
 1800 = toutes les 30 minutes
 
-Étape 3 — charger le job
+### Étape 3 — charger le job
+```bash
 launchctl load ~/Library/LaunchAgents/insa.notes.plist
-
-et c’est fini.
-
-Ton script s’exécutera toutes les 30 minutes automatiquement.
+```
