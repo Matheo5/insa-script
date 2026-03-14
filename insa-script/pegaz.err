@@ -1,0 +1,341 @@
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 111, in <module>
+    grid = driver.find_element(By.CSS_SELECTOR, "vaadin-grid")
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 816, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 446, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 111, in <module>
+    grid = driver.find_element(By.CSS_SELECTOR, "vaadin-grid")
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 816, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 446, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/utils.py", line 96, in _ensure_obj
+    mod = __import__(module, fromlist='.')
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/platforms/macosx/notification.py", line 7, in <module>
+    from pyobjus import (
+        autoclass, protocol, objc_str, ObjcBOOL
+    )
+ModuleNotFoundError: No module named 'pyobjus'
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 154, in <module>
+    notification.notify(
+    ~~~~~~~~~~~~~~~~~~~^
+        title="Nouvelle note INSA",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        timeout=10
+        ^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 84, in notify
+    self._notify(
+    ~~~~~~~~~~~~^
+        title=title, message=message,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        app_icon=app_icon, app_name=app_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=timeout, ticker=ticker, toast=toast, hints=hints
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 93, in _notify
+    raise NotImplementedError("No usable implementation found!")
+NotImplementedError: No usable implementation found!
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/utils.py", line 96, in _ensure_obj
+    mod = __import__(module, fromlist='.')
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/platforms/macosx/notification.py", line 7, in <module>
+    from pyobjus import (
+        autoclass, protocol, objc_str, ObjcBOOL
+    )
+ModuleNotFoundError: No module named 'pyobjus'
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 154, in <module>
+    notification.notify(
+    ~~~~~~~~~~~~~~~~~~~^
+        title="Nouvelle note INSA",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        timeout=10
+        ^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 84, in notify
+    self._notify(
+    ~~~~~~~~~~~~^
+        title=title, message=message,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        app_icon=app_icon, app_name=app_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=timeout, ticker=ticker, toast=toast, hints=hints
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 93, in _notify
+    raise NotImplementedError("No usable implementation found!")
+NotImplementedError: No usable implementation found!
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 111, in <module>
+    grid = driver.find_element(By.CSS_SELECTOR, "vaadin-grid")
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 816, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 446, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 111, in <module>
+    grid = driver.find_element(By.CSS_SELECTOR, "vaadin-grid")
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 816, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 446, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
+Error sending stats to Plausible: error sending request for url (https://plausible.io/api/event)
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 81, in <module>
+    driver.find_element(By.NAME, "username").send_keys(USERNAME)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 816, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 446, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 99, in <module>
+    bouton_notes = wait.until(
+        EC.element_to_be_clickable((By.XPATH, "//vaadin-button[contains(., 'Notes et résultats')]"))
+    )
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 99, in <module>
+    bouton_notes = wait.until(
+        EC.element_to_be_clickable((By.XPATH, "//vaadin-button[contains(., 'Notes et résultats')]"))
+    )
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 99, in <module>
+    bouton_notes = wait.until(
+        EC.element_to_be_clickable((By.XPATH, "//vaadin-button[contains(., 'Notes et résultats')]"))
+    )
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 99, in <module>
+    bouton_notes = wait.until(
+        EC.element_to_be_clickable((By.XPATH, "//vaadin-button[contains(., 'Notes et résultats')]"))
+    )
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/utils.py", line 96, in _ensure_obj
+    mod = __import__(module, fromlist='.')
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/platforms/macosx/notification.py", line 7, in <module>
+    from pyobjus import (
+        autoclass, protocol, objc_str, ObjcBOOL
+    )
+ModuleNotFoundError: No module named 'pyobjus'
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 154, in <module>
+    notification.notify(
+    ~~~~~~~~~~~~~~~~~~~^
+        title="Nouvelle note INSA",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        timeout=10
+        ^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 84, in notify
+    self._notify(
+    ~~~~~~~~~~~~^
+        title=title, message=message,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        app_icon=app_icon, app_name=app_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=timeout, ticker=ticker, toast=toast, hints=hints
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 93, in _notify
+    raise NotImplementedError("No usable implementation found!")
+NotImplementedError: No usable implementation found!
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 111, in <module>
+    grid = driver.find_element(By.CSS_SELECTOR, "vaadin-grid")
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 816, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 446, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 111, in <module>
+    grid = driver.find_element(By.CSS_SELECTOR, "vaadin-grid")
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 816, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 446, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/utils.py", line 96, in _ensure_obj
+    mod = __import__(module, fromlist='.')
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/platforms/macosx/notification.py", line 7, in <module>
+    from pyobjus import (
+        autoclass, protocol, objc_str, ObjcBOOL
+    )
+ModuleNotFoundError: No module named 'pyobjus'
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 154, in <module>
+    notification.notify(
+    ~~~~~~~~~~~~~~~~~~~^
+        title="Nouvelle note INSA",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        timeout=10
+        ^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 84, in notify
+    self._notify(
+    ~~~~~~~~~~~~^
+        title=title, message=message,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        app_icon=app_icon, app_name=app_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=timeout, ticker=ticker, toast=toast, hints=hints
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 93, in _notify
+    raise NotImplementedError("No usable implementation found!")
+NotImplementedError: No usable implementation found!
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/utils.py", line 96, in _ensure_obj
+    mod = __import__(module, fromlist='.')
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/platforms/macosx/notification.py", line 7, in <module>
+    from pyobjus import (
+        autoclass, protocol, objc_str, ObjcBOOL
+    )
+ModuleNotFoundError: No module named 'pyobjus'
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 154, in <module>
+    notification.notify(
+    ~~~~~~~~~~~~~~~~~~~^
+        title="Nouvelle note INSA",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        timeout=10
+        ^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 84, in notify
+    self._notify(
+    ~~~~~~~~~~~~^
+        title=title, message=message,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        app_icon=app_icon, app_name=app_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=timeout, ticker=ticker, toast=toast, hints=hints
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 93, in _notify
+    raise NotImplementedError("No usable implementation found!")
+NotImplementedError: No usable implementation found!
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/utils.py", line 96, in _ensure_obj
+    mod = __import__(module, fromlist='.')
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/platforms/macosx/notification.py", line 7, in <module>
+    from pyobjus import (
+        autoclass, protocol, objc_str, ObjcBOOL
+    )
+ModuleNotFoundError: No module named 'pyobjus'
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 154, in <module>
+    notification.notify(
+    ~~~~~~~~~~~~~~~~~~~^
+        title="Nouvelle note INSA",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        timeout=10
+        ^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 84, in notify
+    self._notify(
+    ~~~~~~~~~~~~^
+        title=title, message=message,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        app_icon=app_icon, app_name=app_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=timeout, ticker=ticker, toast=toast, hints=hints
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/plyer/facades/notification.py", line 93, in _notify
+    raise NotImplementedError("No usable implementation found!")
+NotImplementedError: No usable implementation found!
+Traceback (most recent call last):
+  File "/Users/matheo/Work/insa-script/script.py", line 81, in <module>
+    driver.find_element(By.NAME, "username").send_keys(USERNAME)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 816, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py", line 446, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/matheo/Work/insa-script/.env/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
