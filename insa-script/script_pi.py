@@ -8,7 +8,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
-from collections import OrdererDict
+from collections import OrderedDict
 
 import subprocess
 import time
@@ -133,7 +133,7 @@ grid = driver.find_element(By.CSS_SELECTOR, "vaadin-grid")
 last_scroll = -1
 # récupérer les cellules 
 cells = driver.find_elements(By.CSS_SELECTOR, "vaadin-grid-cell-content")
-notes = OrdererDict()
+notes = OrderedDict()
 
 while True:
     driver.execute_script("""
