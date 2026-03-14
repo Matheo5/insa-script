@@ -6,6 +6,8 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
+
+import subprocess
 import time
 import pyotp
 import time
@@ -27,6 +29,14 @@ NOTES_FILE = "notes.json"              # fichier pour stocker les notes précéd
 
 NOTES_FILE = "notes.json"  # nom du fichier
 
+
+
+def notify(title, message):
+    subprocess.run([
+        "osascript",
+        "-e",
+        f'display notification "{message}" with title "{title}"'
+    ])
 # --------------------- Fonction pour générer le code 2FA ---------------------
 def generate_2fa_code(secret):
     totp = pyotp.TOTP(secret)
@@ -148,6 +158,9 @@ nouvelles_notes = {k: v for k, v in notes.items() if k not in old_notes or old_n
 if nouvelles_notes:
     print("Nouvelles notes détectées :")
     print(nouvelles_notes)
+    for matiere, note in nouvelles_notes.items():
+        message = f"{matiere} : {note}"
+        notify("Nouvelle note INSA", message)
 
 else:
     print("Aucune nouvelle note.")
