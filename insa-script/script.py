@@ -36,9 +36,6 @@ def generate_2fa_code(secret):
 def get_notes(cells):
 
     texts = [c.text.strip() for c in cells if c.text.strip()]
-    print("Textes récupérés :")
-    for t in texts:
-        print(t)
     
     notes = {}
 
@@ -151,12 +148,6 @@ nouvelles_notes = {k: v for k, v in notes.items() if k not in old_notes or old_n
 if nouvelles_notes:
     print("Nouvelles notes détectées :")
     print(nouvelles_notes)
-    notification.notify(
-        title="Nouvelle note INSA",
-        #message="Nouvelle notes détectées :\n" + "\n".join(f"{k}: {v}" for k, v in nouvelles_notes.items()),
-        message="De nouvelles notes ont été détectées sur le portail INSA.",
-        timeout=10
-    )
 
 else:
     print("Aucune nouvelle note.")
