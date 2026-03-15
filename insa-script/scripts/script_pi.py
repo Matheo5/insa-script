@@ -35,13 +35,17 @@ WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK") # URL du webhook Discord
 NOTES_FILE = "notes.json"              # fichier pour stocker les notes précédentes
 # -----------------------------------------------------------
 
-def notify(title, message):
+# --------------------- Fonction pour envoyer une notification discord ---------------------
+def notify_discord(message):
+    webhook = os.getenv("DISCORD_WEBHOOK")
 
     data = {
-        "content": f"**{title}**\n{message}"
+        "content": message
     }
 
-    #requests.post(WEBHOOK_URL, json=data)
+    requests.post(WEBHOOK_URL, json=data)
+
+
 # --------------------- Fonction pour générer le code 2FA ---------------------
 def generate_2fa_code(secret):
     totp = pyotp.TOTP(secret)
@@ -180,7 +184,7 @@ if nouvelles_notes:
     print(nouvelles_notes)
     for matiere, note in nouvelles_notes.items():
         message = f"{matiere} : {note}"
-        notify("Nouvelle note INSA", message)
+        notify_discord(message)
 
 else:
     print("Aucune nouvelle note.")
