@@ -88,7 +88,9 @@ def compare_notes(old_notes, new_notes):
 # --- Lancer Safari ---
 options = Options()
 
-#options.add_argument("--headless")
+options.add_argument("--headless")
+options.add_argument("--window-size=1920,1080")
+options.add_argument("--disable-gpu")
 options.add_argument("--no-sandbox")
 options.add_argument("--disable-dev-shm-usage")
 
@@ -148,6 +150,7 @@ while True:
     cells = driver.find_elements(By.CSS_SELECTOR, "vaadin-grid-cell-content")
     partial_notes = get_notes(cells)
     notes.update(partial_notes)
+    print(notes)
     
     new_scroll = driver.execute_script("""
     let grid = arguments[0];
