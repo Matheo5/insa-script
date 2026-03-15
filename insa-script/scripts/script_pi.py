@@ -21,12 +21,15 @@ import os
 from plyer import notification
 import requests
 
-load_dotenv("keys.env")
+load_dotenv("../keys.env")
 
 # ---------------- Configuration utilisateur ----------------
 URL_LOGIN = os.getenv("URL_LOGIN")       # Remplace par l'URL de connexion
+print(URL_LOGIN)
 USERNAME = os.getenv("INSA_USERNAME")
+print(USERNAME)
 PASSWORD = os.getenv("INSA_PASSWORD")
+print(PASSWORD)
 SECRET_2FA = os.getenv("INSA_TOTP_SECRET")  # TOTP 2FA
 WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK") # URL du webhook Discord
 NOTES_FILE = "notes.json"              # fichier pour stocker les notes précédentes

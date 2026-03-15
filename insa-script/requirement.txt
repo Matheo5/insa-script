@@ -1,3 +1,5 @@
 selenium
 pyotp
+requests
+plyer
 python-dotenv
