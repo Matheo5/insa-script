@@ -5,7 +5,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.action_chains import ActionChains
+from dotenv import load_dotenv
+import os
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
 from collections import OrderedDict
@@ -20,21 +21,16 @@ import os
 from plyer import notification
 import requests
 
+load_dotenv("keys.env")
 
 # ---------------- Configuration utilisateur ----------------
-URL_LOGIN = "https://mdw.insa-rennes.fr/inscriptions"        # Remplace par l'URL de connexion
-USERNAME = "mraimbau"
-PASSWORD = "Jeuxsuisc0n!"
-SECRET_2FA = "Z5LRVXN3XNPEASGP3FUG2ACLSTSINXET"       # TOTP 2FA
+URL_LOGIN = os.getenv("URL_LOGIN")       # Remplace par l'URL de connexion
+USERNAME = os.getenv("INSA_USERNAME")
+PASSWORD = os.getenv("INSA_PASSWORD")
+SECRET_2FA = os.getenv("INSA_TOTP_SECRET")  # TOTP 2FA
+WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK") # URL du webhook Discord
 NOTES_FILE = "notes.json"              # fichier pour stocker les notes précédentes
 # -----------------------------------------------------------
-
-
-NOTES_FILE = "notes.json"  # nom du fichier
-
-
-
-WEBHOOK_URL = "TON_WEBHOOK_DISCORD"
 
 def notify(title, message):
 
@@ -85,7 +81,7 @@ def compare_notes(old_notes, new_notes):
     return nouvelles, modifiees
 
 
-# --- Lancer Safari ---
+# --- Start browser ---
 options = Options()
 
 options.add_argument("--headless")

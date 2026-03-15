@@ -6,6 +6,21 @@ lib python :
 - pyotp (2FA)
 - selenium (open safari)
 
+
+## Build project : 
+
+### Création de l'environnement virtuel : 
+
+```python
+python3 -m venv .env
+source .env/bin/activate
+pip install -r requirements.txt
+```
+
+### Modifier le fichier keys.env
+
+Modifier les variables d'environnement par ses identifiants, mdp, et clé 2FA (et WEBHOOOK Discord)
+
 ## Script automatique (raspberry) : 
 
 
