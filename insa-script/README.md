@@ -6,13 +6,14 @@ lib python :
 - pyotp (2FA)
 - selenium (open safari)
 
+## Script automatique (raspberry) : 
 
-## Script automatique : 
 
+## Script automatique (Macos) : 
 
 ### Étape 1 — créer un script bash
 
-Dans ton dossier projet :
+Dans le dossier projet :
 
 nano run_notes.sh
 
@@ -25,10 +26,11 @@ source .env/bin/activate
 python script.py
 ```
 
-rends-le exécutable :
+Rendre exécutable :
 ```bash
 chmod +x run_notes.sh
 ```
+
 
 ### Étape 2 — créer le fichier launchd : 
 ```bash
@@ -63,4 +65,9 @@ contenu :
 ### Étape 3 — charger le job
 ```bash
 launchctl load ~/Library/LaunchAgents/insa.notes.plist
+```
+
+Remove process : 
+```bash
+launchctl remove insa.notes
 ```
