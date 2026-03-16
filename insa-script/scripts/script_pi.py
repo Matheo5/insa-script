@@ -32,7 +32,7 @@ PASSWORD = os.getenv("INSA_PASSWORD")
 print(PASSWORD)
 SECRET_2FA = os.getenv("INSA_TOTP_SECRET")  # TOTP 2FA
 WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK") # URL du webhook Discord
-NOTES_FILE = "notes.json"              # fichier pour stocker les notes précédentes
+NOTES_FILE = "../notes.json"              # fichier pour stocker les notes précédentes
 # -----------------------------------------------------------
 
 # --------------------- Fonction pour envoyer une notification discord ---------------------
@@ -135,36 +135,43 @@ time.sleep(2)
 
 # --- Scroll complet du grid pour charger toutes les lignes ---
 grid = driver.find_element(By.CSS_SELECTOR, "vaadin-grid")
-last_scroll = -1
 # récupérer les cellules 
 cells = driver.find_elements(By.CSS_SELECTOR, "vaadin-grid-cell-content")
 notes = OrderedDict()
+scroll_position = 0
+step = 300  # pixels par scroll
 
 while True:
+
     driver.execute_script("""
     let grid = arguments[0];
     let table = grid.shadowRoot.querySelector('#table');
-    if (table) table.scrollTop = table.scrollHeight;
-    """, grid)
+    if (table) table.scrollTop = arguments[1];
+    """, grid, scroll_position)
 
-    time.sleep(1)  # laisser les lignes se charger
-    
-    # récupérer les cellules après le scroll 
+    time.sleep(0.8)
+
     cells = driver.find_elements(By.CSS_SELECTOR, "vaadin-grid-cell-content")
     partial_notes = get_notes(cells)
-    notes.update(partial_notes)
-    print(notes)
-    
-    new_scroll = driver.execute_script("""
+
+    for k, v in partial_notes.items():
+        if k not in notes:
+            notes[k] = v
+
+    # debug
+    print(f"Scroll position: {scroll_position}")
+    print(f"Notes trouvées: {len(notes)}")
+
+    scroll_position += step
+
+    max_scroll = driver.execute_script("""
     let grid = arguments[0];
     let table = grid.shadowRoot.querySelector('#table');
-    return table ? table.scrollTop : 0;
+    return table ? table.scrollHeight : 0;
     """, grid)
-    
 
-    if new_scroll == last_scroll:
+    if scroll_position >= max_scroll:
         break
-    last_scroll = new_scroll
 
 print("Notes récupérées :")
 print(notes)
