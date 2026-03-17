@@ -23,6 +23,53 @@ Modifier les variables d'environnement par ses identifiants, mdp, et clé 2FA (e
 
 ## Script automatique (raspberry) : 
 
+### Crontab
+
+```bash
+crontab -e
+*/5 * * * * cd /home/pi/Work/insa-script/scripts && /usr/bin/python3 -m venv .env && source .env/bin/activate && python -m script_pi.py >> /home/pi/Work/insa-script/log.txt 2>&1
+```
+
+
+### Avec un systemctl 
+
+#### 1. Créer un fichier de service par exemple "/etc/systemd/system/insa-notes.service" 
+
+```bash
+[Unit]
+Description=Script récupération notes INSA
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/Work/insa-script/scripts
+ExecStart=/usr/bin/python3 /home/pi/Work/insa-script/scripts/script_pi.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+#### 2.Crée un timer /etc/systemd/system/insa-notes.timer :
+
+```bash
+[Unit]
+Description=Lancer le script INSA toutes les 5 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+Unit=insa-notes.service
+
+[Install]
+WantedBy=timers.target
+```
+
+### Activer et redémarrer le service : 
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now insa-notes.timer
+```
+
 
 ## Script automatique (Macos) : 
 
